@@ -4,36 +4,31 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/actions.yml':
-        - 'actions/checkout@v6.0.3'
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/ngrok-compute-ngrok-webernetes.yml':
-        - 'actions/checkout@v6.1.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/login-action@v4.8.0'
         - 'docker/metadata-action@v6.2.0'
     '.github/workflows/publish-npm.yml':
-        - 'actions/checkout@v6.0.3'
-        - 'actions/setup-node@v6.4.0'
-        - 'changesets/action@v1.9.0'
-        - 'pnpm/action-setup@v6.0.9'
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-node@v7.1.0'
+        - 'changesets/action@v2.1.2'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/tests.yml':
-        - 'actions/checkout@v6.0.3'
-        - 'actions/setup-node@v6.4.0'
-        - 'pnpm/action-setup@v6.0.9'
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-node@v7.1.0'
+        - 'pnpm/action-setup@v6.1.1'
 dependencies:
-    'actions/checkout@v6.0.3':
-        ref: 'v6.0.3'
-        commit: 'sha1-df4cb1c069e1874edd31b4311f1884172cec0e10'
+    'actions/checkout@v7.0.1':
+        ref: 'v7.0.1'
+        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/checkout@v6.1.0':
-        ref: 'v6.1.0'
-        commit: 'sha1-d23441a48e516b6c34aea4fa41551a30e30af803'
-        owner_id: 44036562
-        repo_id: 197814629
-    'actions/setup-node@v6.4.0':
-        ref: 'v6.4.0'
-        commit: 'sha1-48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e'
+    'actions/setup-node@v7.1.0':
+        ref: 'v7.1.0'
+        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
         owner_id: 44036562
         repo_id: 189476904
     'actions/upload-artifact@v7.0.2':
@@ -41,9 +36,9 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'changesets/action@v1.9.0':
-        ref: 'v1.9.0'
-        commit: 'sha1-a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d'
+    'changesets/action@v2.1.2':
+        ref: 'v2.1.2'
+        commit: 'sha1-ae32849d5ba541f9ae29e40e22a623bc13562f51'
         owner_id: 51163350
         repo_id: 202093906
     'docker/build-push-action@v7.4.0':
@@ -61,8 +56,8 @@ dependencies:
         commit: 'sha1-dc802804100637a589fabce1cb79ff13a1411302'
         owner_id: 5429470
         repo_id: 306769011
-    'pnpm/action-setup@v6.0.9':
-        ref: 'v6.0.9'
-        commit: 'sha1-0ebf47130e4866e96fce0953f49152a61190b271'
+    'pnpm/action-setup@v6.1.1':
+        ref: 'v6.1.1'
+        commit: 'sha1-73e46992e05b19abd31f2f3c20e0e7370d762115'
         owner_id: 21320719
         repo_id: 262289747
