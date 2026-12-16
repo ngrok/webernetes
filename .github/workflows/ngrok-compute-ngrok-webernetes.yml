@@ -1,5 +1,5 @@
-# ngrok ship manages this workflow. Ship opens a pull request whenever its
-# template changes. To take over the file and stop those pull requests, add
+# ngrok ship opens a pull request when the template or branch filters change.
+# To take over the file and stop those pull requests, add
 # the line "# ngrok-ship: pipeline-updates disabled" anywhere in it.
 # This app is deployed on ngrok Ship (https://ngrok.com/ship).
 
@@ -18,14 +18,15 @@ permissions:
 
 jobs:
   build:
-    # A pull request from a fork gets no OIDC token, so Ship cannot serve
-    # its build config. Skip the job instead of failing it.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # Forks cannot request build credentials. Ship's own updates need no preview.
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.head_ref, 'ngrok/workflow-'))
     runs-on: ubuntu-latest
     steps:
       # On a pull request, this checks out GitHub's merge of the PR into its
       # base, so the preview runs what the merge will ship.
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       # To build this app only when it changes, add an `if:` to this step
       # or a `paths:` filter under `on:`. Ship deploys only the images that
       # this step reports, so a skipped build deploys nothing.
